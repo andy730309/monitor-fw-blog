@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 828 668" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 4．從面板基色到工廠校正的六步</title>
+<desc>從面板基色到工廠校正的六步</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="s0">
+<rect x="24.0" y="24.0" width="780.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="44.0" text-anchor="start" dominant-baseline="central">Step 1：確認面板原生基色座標</text>
+<text x="38.0" y="64.0" text-anchor="start" dominant-baseline="central" class="mono">CA-410、Klein K-10</text>
+</g>
+<g id="s1">
+<rect x="24.0" y="112.0" width="780.0" height="100.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="132.0" text-anchor="start" dominant-baseline="central">Step 2：規劃 EDID 色度宣告</text>
+<text x="38.0" y="152.0" text-anchor="start" dominant-baseline="central">Colorimetry Data Block (CDB)</text>
+<text x="38.0" y="172.0" text-anchor="start" dominant-baseline="central" class="mono">0x01 = sRGB</text>
+<text x="38.0" y="192.0" text-anchor="start" dominant-baseline="central" class="mono">0x00=Gamma 2.2, 0x01=sRGB, 0x02=PQ, 0x03=HLG</text>
+</g>
+<g id="s2">
+<rect x="24.0" y="240.0" width="780.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="260.0" text-anchor="start" dominant-baseline="central">Step 3：建立 3x3 色域映射矩陣</text>
+<text x="38.0" y="280.0" text-anchor="start" dominant-baseline="central" class="mono">[XYZ] = M_input × [RGB_linear]</text>
+<text x="38.0" y="300.0" text-anchor="start" dominant-baseline="central" class="mono">[RGB_panel] = M_panel⁻¹ × [XYZ]</text>
+</g>
+<g id="s3">
+<rect x="24.0" y="348.0" width="780.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="368.0" text-anchor="start" dominant-baseline="central">Step 4：燒錄 Gamma LUT</text>
+<text x="38.0" y="388.0" text-anchor="start" dominant-baseline="central" class="mono">10/12-bit LUT</text>
+<text x="38.0" y="408.0" text-anchor="start" dominant-baseline="central" class="mono">srgb_eotf</text>
+</g>
+<g id="s4">
+<rect x="24.0" y="456.0" width="780.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="476.0" text-anchor="start" dominant-baseline="central">Step 5：實作色溫模式 (OSD)</text>
+<text x="38.0" y="496.0" text-anchor="start" dominant-baseline="central" class="mono">6500K (D65), 9300K (偏藍), 5000K (D50)</text>
+<text x="38.0" y="516.0" text-anchor="start" dominant-baseline="central">切換時用 逐幀插值 避免畫面閃爍</text>
+</g>
+<g id="s5">
+<rect x="24.0" y="564.0" width="780.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="584.0" text-anchor="start" dominant-baseline="central">Step 6：工廠校正站流程</text>
+<text x="38.0" y="604.0" text-anchor="start" dominant-baseline="central">熱機 30 分鐘</text>
+<text x="38.0" y="624.0" text-anchor="start" dominant-baseline="central">回測 ΔE00 (sRGB) / ΔITP (HDR) → PASS/FAIL</text>
+</g>
+<line x1="52.0" y1="84.0" x2="52.0" y2="110.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="212.0" x2="52.0" y2="238.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="320.0" x2="52.0" y2="346.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="428.0" x2="52.0" y2="454.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="536.0" x2="52.0" y2="562.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

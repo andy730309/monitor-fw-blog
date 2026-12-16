@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 10．畫面與 USB-C 異常先量哪裡</title>
+<desc>畫面與 USB-C 異常先量哪裡</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="thead"><rect x="20.0" y="20.0" width="320.0" height="44.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="42.0" text-anchor="start" dominant-baseline="central">現象</text>
+<rect x="340.0" y="20.0" width="540.0" height="44.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="42.0" text-anchor="start" dominant-baseline="central">排查方向</text></g>
+<g id="r0"><rect x="20.0" y="64.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="86.0" text-anchor="start" dominant-baseline="central">畫面全黑、背光亮</text>
+<rect x="340.0" y="64.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="86.0" text-anchor="start" dominant-baseline="central">示波器量 Panel 電源腳位上電順序</text></g>
+<g id="r1"><rect x="20.0" y="108.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="130.0" text-anchor="start" dominant-baseline="central">畫面花屏/撕裂</text>
+<rect x="340.0" y="108.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="130.0" text-anchor="start" dominant-baseline="central">對照 Panel Spec 與 Scaler 設定、關掉 SSC 試試</text></g>
+<g id="r2"><rect x="20.0" y="152.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="174.0" text-anchor="start" dominant-baseline="central">USB-C 不充電 / 充電功率不夠</text>
+<rect x="340.0" y="152.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="174.0" text-anchor="start" dominant-baseline="central">抓 CC 線封包 (PD Analyzer)、查 PD Controller Log</text></g>
+<g id="r3"><rect x="20.0" y="196.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="218.0" text-anchor="start" dominant-baseline="central">USB-C 有電無畫面</text>
+<rect x="340.0" y="196.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="218.0" text-anchor="start" dominant-baseline="central">確認 Billboard descriptor、抓 AUX/VDM 交換、查 MUX 切換 GPIO</text></g>
+<g id="r4"><rect x="20.0" y="240.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="262.0" text-anchor="start" dominant-baseline="central">Local Dimming 閃爍/暈影</text>
+<rect x="340.0" y="240.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="262.0" text-anchor="start" dominant-baseline="central">關掉 Local Dimming 定位、抓 SPI/I²C 介面波形</text></g>
+<g id="r5"><rect x="20.0" y="284.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="306.0" text-anchor="start" dominant-baseline="central">OSD 設定重開機消失</text>
+<rect x="340.0" y="284.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="306.0" text-anchor="start" dominant-baseline="central">讀回 NVRAM 原始資料、檢查 CRC</text></g>
+<g id="r6"><rect x="20.0" y="328.0" width="320.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="350.0" text-anchor="start" dominant-baseline="central">VRR 下 Overdrive 鬼影</text>
+<rect x="340.0" y="328.0" width="540.0" height="44.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="350.0" y="350.0" text-anchor="start" dominant-baseline="central">確認 Scaler 支援 Variable OD、測試 GtG 曲線</text></g>
+</svg>

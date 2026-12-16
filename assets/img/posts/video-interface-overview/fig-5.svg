@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 424" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 5．七個介面能力的誤解</title>
+<desc>七個介面能力的誤解</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="thead"><rect x="20.0" y="20.0" width="520.0" height="48.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="44.0" text-anchor="start" dominant-baseline="central">陷阱</text>
+<rect x="540.0" y="20.0" width="340.0" height="48.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="44.0" text-anchor="start" dominant-baseline="central">正確觀念</text></g>
+<g id="r0"><rect x="20.0" y="68.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="92.0" text-anchor="start" dominant-baseline="central">「HDMI 2.1 輸入一定支援 4K@120」</text>
+<rect x="540.0" y="68.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="92.0" text-anchor="start" dominant-baseline="central">港口版本 ≠ 裝置能力</text></g>
+<g id="r1"><rect x="20.0" y="116.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="140.0" text-anchor="start" dominant-baseline="central">「USB-C 插上去就能傳 4K@60」</text>
+<rect x="540.0" y="116.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="140.0" text-anchor="start" dominant-baseline="central">Pin Assignment (C/D/E)</text></g>
+<g id="r2"><rect x="20.0" y="164.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="188.0" text-anchor="start" dominant-baseline="central">「DP 1.4 有 DSC 就能跑 8K@60」</text>
+<rect x="540.0" y="164.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="188.0" text-anchor="start" dominant-baseline="central">slice count、bpp、buffer model</text></g>
+<g id="r3"><rect x="20.0" y="212.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="236.0" text-anchor="start" dominant-baseline="central">「DP++ passive adapter 接在 USB-C→DP adapter 後面能轉 HDMI」</text>
+<rect x="540.0" y="212.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="236.0" text-anchor="start" dominant-baseline="central">必須用 active converter (含轉換晶片)</text></g>
+<g id="r4"><rect x="20.0" y="260.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="284.0" text-anchor="start" dominant-baseline="central">「Monitor 只要支援 PD 就能充電筆電」</text>
+<rect x="540.0" y="260.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="284.0" text-anchor="start" dominant-baseline="central">例如 65W／90W／140W</text></g>
+<g id="r5"><rect x="20.0" y="308.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="332.0" text-anchor="start" dominant-baseline="central">「EDID 只要複製參考設計就好」</text>
+<rect x="540.0" y="308.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="332.0" text-anchor="start" dominant-baseline="central">每個輸入 port 都要獨立 EDID</text></g>
+<g id="r6"><rect x="20.0" y="356.0" width="520.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="380.0" text-anchor="start" dominant-baseline="central">「VRR 開啟後畫面閃爍是 panel 問題」</text>
+<rect x="540.0" y="356.0" width="340.0" height="48.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="550.0" y="380.0" text-anchor="start" dominant-baseline="central">VRR min/max Hz</text></g>
+</svg>

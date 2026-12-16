@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 440" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 3．TMDS、FRL、UHBR 與 Alt Mode</title>
+<desc>TMDS、FRL、UHBR 與 Alt Mode</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="n0">
+<rect x="24.0" y="24.0" width="400.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="224.0" y="64.0" text-anchor="middle" dominant-baseline="central">TMDS</text>
+<text x="224.0" y="84.0" text-anchor="middle" dominant-baseline="central">8b/10b</text>
+<text x="224.0" y="104.0" text-anchor="middle" dominant-baseline="central">需獨立 clock lane</text>
+</g>
+<g id="n1">
+<rect x="442.0" y="24.0" width="400.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="642.0" y="64.0" text-anchor="middle" dominant-baseline="central">FRL</text>
+<text x="642.0" y="84.0" text-anchor="middle" dominant-baseline="central">16b/18b + RS-FEC</text>
+<text x="642.0" y="104.0" text-anchor="middle" dominant-baseline="central">4 lanes 同步、無獨立 clock</text>
+</g>
+<g id="n2">
+<rect x="24.0" y="160.0" width="400.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="224.0" y="190.0" text-anchor="middle" dominant-baseline="central">UHBR</text>
+<text x="224.0" y="210.0" text-anchor="middle" dominant-baseline="central">128b/132b 編碼</text>
+<text x="224.0" y="230.0" text-anchor="middle" dominant-baseline="central">UHBR10/13.5/20</text>
+<text x="224.0" y="250.0" text-anchor="middle" dominant-baseline="central">(10/13.5/20 Gbps per lane)</text>
+</g>
+<g id="n3">
+<rect x="442.0" y="160.0" width="400.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="642.0" y="200.0" text-anchor="middle" dominant-baseline="central">DP++ (Dual-Mode)</text>
+<text x="642.0" y="220.0" text-anchor="middle" dominant-baseline="central">passive adapter</text>
+<text x="642.0" y="240.0" text-anchor="middle" dominant-baseline="central">USB-C 不支援</text>
+</g>
+<g id="n4">
+<rect x="24.0" y="296.0" width="400.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="224.0" y="336.0" text-anchor="middle" dominant-baseline="central">Pin Assignment C/D/E</text>
+<text x="224.0" y="356.0" text-anchor="middle" dominant-baseline="central">C=4 lane DP</text>
+<text x="224.0" y="376.0" text-anchor="middle" dominant-baseline="central">D=2 lane DP</text>
+</g>
+<g id="n5">
+<rect x="442.0" y="296.0" width="400.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="642.0" y="346.0" text-anchor="middle" dominant-baseline="central">DSC</text>
+<text x="642.0" y="366.0" text-anchor="middle" dominant-baseline="central">DP 1.4+/HDMI 2.1 支援</text>
+</g>
+</svg>

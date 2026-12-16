@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 482" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 3．Block 0 輸出對回位址</title>
+<desc>Block 0 輸出對回位址</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="thead"><rect x="20.0" y="20.0" width="150.0" height="34.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="37.0" text-anchor="start" dominant-baseline="central">位址</text>
+<rect x="170.0" y="20.0" width="280.0" height="34.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="37.0" text-anchor="start" dominant-baseline="central">欄位</text>
+<rect x="450.0" y="20.0" width="360.0" height="34.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="37.0" text-anchor="start" dominant-baseline="central">範例值</text></g>
+<g id="r0"><rect x="20.0" y="54.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="71.0" text-anchor="start" dominant-baseline="central" class="mono">00h–07h</text>
+<rect x="170.0" y="54.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="71.0" text-anchor="start" dominant-baseline="central">Header</text>
+<rect x="450.0" y="54.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="71.0" text-anchor="start" dominant-baseline="central" class="mono">00 FF FF FF FF FF FF 00</text></g>
+<g id="r1"><rect x="20.0" y="88.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="105.0" text-anchor="start" dominant-baseline="central" class="mono">08h–09h</text>
+<rect x="170.0" y="88.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="105.0" text-anchor="start" dominant-baseline="central">Manufacturer</text>
+<rect x="450.0" y="88.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="105.0" text-anchor="start" dominant-baseline="central" class="mono">04h 43h</text></g>
+<g id="r2"><rect x="20.0" y="122.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="139.0" text-anchor="start" dominant-baseline="central" class="mono">0Ah–0Bh</text>
+<rect x="170.0" y="122.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="139.0" text-anchor="start" dominant-baseline="central">Product Code</text>
+<rect x="450.0" y="122.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="139.0" text-anchor="start" dominant-baseline="central" class="mono">1234</text></g>
+<g id="r3"><rect x="20.0" y="156.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="173.0" text-anchor="start" dominant-baseline="central" class="mono">10h–11h</text>
+<rect x="170.0" y="156.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="173.0" text-anchor="start" dominant-baseline="central">Week／Year</text>
+<rect x="450.0" y="156.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="173.0" text-anchor="start" dominant-baseline="central" class="mono">週 12、年 2024</text></g>
+<g id="r4"><rect x="20.0" y="190.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="207.0" text-anchor="start" dominant-baseline="central" class="mono">12h–13h</text>
+<rect x="170.0" y="190.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="207.0" text-anchor="start" dominant-baseline="central">Version</text>
+<rect x="450.0" y="190.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="207.0" text-anchor="start" dominant-baseline="central" class="mono">01h 03h</text></g>
+<g id="r5"><rect x="20.0" y="224.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="241.0" text-anchor="start" dominant-baseline="central" class="mono">15h、16h</text>
+<rect x="170.0" y="224.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="241.0" text-anchor="start" dominant-baseline="central">Maximum image size</text>
+<rect x="450.0" y="224.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="241.0" text-anchor="start" dominant-baseline="central" class="mono">60 cm x 34 cm</text></g>
+<g id="r6"><rect x="20.0" y="258.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="275.0" text-anchor="start" dominant-baseline="central" class="mono">17h</text>
+<rect x="170.0" y="258.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="275.0" text-anchor="start" dominant-baseline="central">Gamma</text>
+<rect x="450.0" y="258.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="275.0" text-anchor="start" dominant-baseline="central" class="mono">2.20</text></g>
+<g id="r7"><rect x="20.0" y="292.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="309.0" text-anchor="start" dominant-baseline="central" class="mono">23h</text>
+<rect x="170.0" y="292.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="309.0" text-anchor="start" dominant-baseline="central">Established Timings</text>
+<rect x="450.0" y="292.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="309.0" text-anchor="start" dominant-baseline="central" class="mono">640×480@60</text></g>
+<g id="r8"><rect x="20.0" y="326.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="343.0" text-anchor="start" dominant-baseline="central" class="mono">26h–35h</text>
+<rect x="170.0" y="326.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="343.0" text-anchor="start" dominant-baseline="central">Standard Timings</text>
+<rect x="450.0" y="326.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="343.0" text-anchor="start" dominant-baseline="central" class="mono">01h、01h</text></g>
+<g id="r9"><rect x="20.0" y="360.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="377.0" text-anchor="start" dominant-baseline="central" class="mono">36h 起</text>
+<rect x="170.0" y="360.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="377.0" text-anchor="start" dominant-baseline="central">Detailed Timing Descriptors</text>
+<rect x="450.0" y="360.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="377.0" text-anchor="start" dominant-baseline="central" class="mono">Preferred Timing Mode</text></g>
+<g id="r10"><rect x="20.0" y="394.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="411.0" text-anchor="start" dominant-baseline="central" class="mono">7Eh</text>
+<rect x="170.0" y="394.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="411.0" text-anchor="start" dominant-baseline="central">Extension blocks</text>
+<rect x="450.0" y="394.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="411.0" text-anchor="start" dominant-baseline="central" class="mono">01</text></g>
+<g id="r11"><rect x="20.0" y="428.0" width="150.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="445.0" text-anchor="start" dominant-baseline="central" class="mono">7Fh</text>
+<rect x="170.0" y="428.0" width="280.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="180.0" y="445.0" text-anchor="start" dominant-baseline="central">checksum</text>
+<rect x="450.0" y="428.0" width="360.0" height="34.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="460.0" y="445.0" text-anchor="start" dominant-baseline="central" class="mono">0x33</text></g>
+</svg>

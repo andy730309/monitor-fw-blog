@@ -17,6 +17,11 @@ difficulty: beginner
 
 當你把一台新螢幕接上筆電，作業系統「自動」跳出正確解析度、更新率、HDR 選項，背後靠的就是 EDID（Extended Display Identification Data）。EDID 就是顯示器的「身分證」：它告訴來源端（source；顯卡、主機板、遊戲主機）「我是誰、我支援什麼解析度、我的色域是多少、我要用什麼時序」。
 
+![圖 2．韌體工程師會碰到 EDID 的四個場合](/monitor-fw-blog/assets/img/posts/edid-intro-edid-decode/fig-2.svg)
+
+圖 2．韌體工程師會碰到 EDID 的四個場合
+
+
 身為顯示器韌體工程師，你會在這些場合用到 EDID：
 
 - **Bring-up 階段**：確認 panel 規格對應的 EDID 是否正確燒錄在 EEPROM
@@ -105,6 +110,11 @@ HDMI 接收端必須能收 640×480p。除了這個格式以外，被要求支�
 ## 一步一步：看懂 edid-decode 輸出
 
 以下輸出是示意（一台 27 吋 4K 螢幕的口吻），用來對照表 1，不是實機樣本。版本欄位是 1.4，請同時記住上一節：HDMI 口應使用 EDID 1.3。
+
+![圖 3．Block 0 輸出對回位址](/monitor-fw-blog/assets/img/posts/edid-intro-edid-decode/fig-3.svg)
+
+圖 3．Block 0 輸出對回位址
+
 
 ```
 Block 0, Base EDID:
@@ -319,6 +329,11 @@ Checksum: 0x73
 
 表 2．DTD 18 位元組欄位配置（依 E-EDID A2 Table 3.21，PDF p.33 改寫，示意）
 
+![圖 4．DTD 18 位元組欄位配置](/monitor-fw-blog/assets/img/posts/edid-intro-edid-decode/fig-4.svg)
+
+圖 4．DTD 18 位元組欄位配置
+
+
 | 位址 | 長度 | 欄位 |
 | --- | --- | --- |
 | 00h–01h | 2 | Pixel Clock（LE，10 kHz） |
@@ -342,6 +357,11 @@ Checksum: 0x73
 Flags（byte 16）的位元定義見 E-EDID A2 Table 3.22。常見要看的是：bit 7 隔行、bit 2 垂直極性、bit 1 水平極性。bit 0 不要再當成 Preferred Timing 旗標（那個在 Block 0 的 18h bit 1，E-EDID A2 PDF p.27）。
 
 ## 常見陷阱
+
+![圖 5．EDID 讀出來不對時先看哪裡](/monitor-fw-blog/assets/img/posts/edid-intro-edid-decode/fig-5.svg)
+
+圖 5．EDID 讀出來不對時先看哪裡
+
 
 | 現象 | 可能原因 | 排查方向 |
 | --- | --- | --- |

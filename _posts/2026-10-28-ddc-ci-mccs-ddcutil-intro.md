@@ -26,6 +26,11 @@ difficulty: beginner
 
 ## 為什麼重要
 在系統廠做顯示器韌體，你會一直碰到這個需求：「不用按 OSD 按鍵，從電腦就能改亮度、切輸入源、讀韌體版本」。
+
+![圖 3．不用按 OSD，從電腦改顯示器](/monitor-fw-blog/assets/img/posts/ddc-ci-mccs-ddcutil-intro/fig-3.svg)
+
+圖 3．不用按 OSD，從電腦改顯示器
+
 - **產線**：校正站透過它自動寫入白平衡、切換 pattern。
 - **自動化測試**：regression 腳本用它把每個 OSD 選項都跑一遍。
 - 客戶軟體：品牌商的桌面工具（例如調亮度、切 picture mode）、校正軟體（如 Calman 的 hardware calibration）都靠它。
@@ -34,6 +39,11 @@ difficulty: beginner
 所以，DDC/CI 是新人最值得先學、也最容易動手的主題之一。
 
 ## 核心概念
+
+![圖 4．DDC、DDC/CI 與 MCCS 位址](/monitor-fw-blog/assets/img/posts/ddc-ci-mccs-ddcutil-intro/fig-4.svg)
+
+圖 4．DDC、DDC/CI 與 MCCS 位址
+
 - DDC（Display Data Channel）：影像線材裡的一組 I2C 匯流排。主機（PC/GPU）透過它讀取顯示器的 **EDID**（Extended Display Identification Data，顯示器「自我介紹」的資料，通常位於 I2C 位址 0x50）。VGA 的 pin 12/15 就是 DDC 的 SDA/SCL；HDMI 也有 DDC 線；DisplayPort 則透過 **AUX channel** 以 I2C-over-AUX 方式傳送。
 - DDC/CI（DDC Command Interface）：VESA 定義在 DDC 之上的「雙向命令」協定，讓主機可以「下指令」給顯示器，而不只是讀 EDID。顯示器端的 DDC/CI 位址為 7-bit 0x37（寫入/讀取的 8-bit 位址分別是 0x6E/0x6F）。
 - MCCS（Monitor Control Command Set）：VESA 定義「有哪些指令」的字典。每個可控制的功能叫 VCP code（Virtual Control Panel feature code），例如：
@@ -48,6 +58,11 @@ difficulty: beginner
 
 ## 一步一步
 以 Linux PC + 一台支援 DDC/CI 的顯示器為例（OSD 裡的「DDC/CI」選項要打開）：
+
+![圖 5．ddcutil 從安裝到讀寫亮度](/monitor-fw-blog/assets/img/posts/ddc-ci-mccs-ddcutil-intro/fig-5.svg)
+
+圖 5．ddcutil 從安裝到讀寫亮度
+
 
 1. 安裝與權限
    ```bash
@@ -91,6 +106,11 @@ difficulty: beginner
 圖 2．ddcutil 存取的兩個 I²C 位址
 
 ## 常見陷阱
+
+![圖 6．DDC/CI 指令失敗的幾種情況](/monitor-fw-blog/assets/img/posts/ddc-ci-mccs-ddcutil-intro/fig-6.svg)
+
+圖 6．DDC/CI 指令失敗的幾種情況
+
 - OSD 裡 DDC/CI 被關掉：很多機種預設開啟，但某些省電模式或 factory reset 後會關；`ddcutil detect` 看得到 EDID 但 DDC/CI 指令失敗。
 - **太快連續下指令**：顯示器 MCU 處理需要時間，DDC/CI 規範有命令間隔要求；ddcutil 內建等待，但自己寫 I2C 腳本時要加延遲與重試。
 - 經過 dock / KVM / 轉接器：中間的 hub 或 MST hub 可能不轉送 DDC/CI。

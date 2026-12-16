@@ -26,6 +26,11 @@ difficulty: beginner
 
 如果你剛進入顯示器產業，或是想轉職到系統廠/ODM（Original Design Manufacturer）做顯示器韌體，這篇文章能幫你建立正確的角色想像。
 
+![圖 2．IC 設計廠與系統廠的韌體工作](/monitor-fw-blog/assets/img/posts/monitor-fw-engineer-role-odm/fig-2.svg)
+
+圖 2．IC 設計廠與系統廠的韌體工作
+
+
 「系統廠」與「IC 設計廠」的韌體工程師，工作內容截然不同。 IC 設計廠（如 MediaTek、Realtek、Novatek）專注於開發 Scaler SoC 的 SDK、Reference Code、驅動程式；而系統廠/ODM（如 AOC、ViewSonic、Innolux 系統事業群、Wistron、Compal 等品牌或代工廠）的韌體工程師，則是把晶片廠的 SDK 移植、整合、客製化、除錯、認證、量產，最終交付一台能賣給消費者的成品顯示器。
 
 了解這個角色的完整職責範圍，能幫助你：
@@ -36,6 +41,11 @@ difficulty: beginner
 ---
 
 ## 核心概念
+
+![圖 3．系統廠韌體要接上的區塊](/monitor-fw-blog/assets/img/posts/monitor-fw-engineer-role-odm/fig-3.svg)
+
+圖 3．系統廠韌體要接上的區塊
+
 
 | 術語 | 解釋 |
 |------|------|
@@ -53,6 +63,11 @@ difficulty: beginner
 ---
 
 ## 一步一步：依專案階段看一天的工作
+
+![圖 4．EVT、DVT、PVT、MP 各看什麼](/monitor-fw-blog/assets/img/posts/monitor-fw-engineer-role-odm/fig-4.svg)
+
+圖 4．EVT、DVT、PVT、MP 各看什麼
+
 
 ### 階段 1：EVT（工程驗證）——「先亮燈、再跑通」
 
@@ -107,6 +122,11 @@ difficulty: beginner
 ---
 
 ## 常見陷阱
+
+![圖 5．系統廠韌體六個陷阱](/monitor-fw-blog/assets/img/posts/monitor-fw-engineer-role-odm/fig-5.svg)
+
+圖 5．系統廠韌體六個陷阱
+
 
 | 陷阱 | 說明 | 避免方式 |
 |------|------|----------|
