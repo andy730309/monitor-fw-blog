@@ -28,6 +28,11 @@ difficulty: beginner
 
 你買了一支「100% sRGB」的顯示器，同事卻說「這支只有 95% DCI-P3」；設計師抱怨「膚色偏紅」、玩家說「HDR 畫面發灰」；校正報告寫著 ΔE < 1，客戶還是提出客退說「白點偏藍」。
 
+![圖 2．色彩科學的四大基石](/monitor-fw-blog/assets/img/posts/color-basics-rgb-gamma-cct-gamut/fig-2.svg)
+
+圖 2．色彩科學的四大基石
+
+
 這一切的根源都在 **色彩科學的四大基石**：
 1. **RGB 色彩模型** — 顯示器怎麼混出顏色
 2. Gamma / EOTF — 數值怎麼轉成亮度
@@ -45,6 +50,11 @@ difficulty: beginner
 ---
 
 ## 核心概念
+
+![圖 3．三大色域的基色、白點與 EOTF](/monitor-fw-blog/assets/img/posts/color-basics-rgb-gamma-cct-gamut/fig-3.svg)
+
+圖 3．三大色域的基色、白點與 EOTF
+
 
 ### RGB 加色混合與 CIE 1931 色度圖
 
@@ -108,6 +118,11 @@ RGB (Red, Green, Blue) 是**加色模型**：三基色光疊加，亮度相加�
 ---
 
 ## 一步一步：從規格到韌體實作
+
+![圖 4．從面板基色到工廠校正的六步](/monitor-fw-blog/assets/img/posts/color-basics-rgb-gamma-cct-gamut/fig-4.svg)
+
+圖 4．從面板基色到工廠校正的六步
+
 
 ### Step 1：確認面板原生基色座標
 向面板廠索取 **Panel Spec**，或用分光輻射計 (CA-410、Klein K-10) 量測面板原生 RGB 基色。
@@ -194,6 +209,11 @@ Target_White = M_panel × [Gain_R, Gain_G, Gain_B]^T
 ---
 
 ## 常見陷阱
+
+![圖 5．六個色彩實作陷阱](/monitor-fw-blog/assets/img/posts/color-basics-rgb-gamma-cct-gamut/fig-5.svg)
+
+圖 5．六個色彩實作陷阱
+
 
 | 陷阱 | 症狀 | 正確做法 |
 |------|------|----------|

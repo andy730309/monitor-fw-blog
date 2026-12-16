@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 704" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 5．Source 讀寫 DPCD 的六個步驟</title>
+<desc>Source 讀寫 DPCD 的六個步驟</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="s0">
+<rect x="24.0" y="24.0" width="840.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="44.0" text-anchor="start" dominant-baseline="central" class="mono">步驟 1：讀 Link/Sink Status（00200h–00205h，或 ESI 的 02002h–0200Fh）</text>
+<text x="38.0" y="64.0" text-anchor="start" dominant-baseline="central">IRQ_HPD 短脈衝，Source 必須在 HPD 上升緣後 100ms 內開始讀這段</text>
+</g>
+<g id="s1">
+<rect x="24.0" y="112.0" width="840.0" height="80.0" rx="6" fill="var(--bg-highlight)" stroke="var(--status-warn)" stroke-width="1.5"/>
+<text x="38.0" y="132.0" text-anchor="start" dominant-baseline="central" class="mono">步驟 2：讀 Receiver Capability（00000h–0000Fh）</text>
+<text x="38.0" y="152.0" text-anchor="start" dominant-baseline="central">這 16 bytes 是核心</text>
+<text x="38.0" y="172.0" text-anchor="start" dominant-baseline="central" class="warn">HPD 事件圖則寫 00000h–0000Bh，兩處範圍不一致</text>
+</g>
+<g id="s2">
+<rect x="24.0" y="220.0" width="840.0" height="100.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="240.0" text-anchor="start" dominant-baseline="central">步驟 3：DPCD r1.4 以上 → 讀 Extended Receiver Capability（02200h 起）</text>
+<text x="38.0" y="260.0" text-anchor="start" dominant-baseline="central" class="mono">0000Eh bit 7</text>
+<text x="38.0" y="280.0" text-anchor="start" dominant-baseline="central" class="mono">02215h 128b/132b_SUPPORTED_LINK_RATES</text>
+<text x="38.0" y="300.0" text-anchor="start" dominant-baseline="central" class="mono">bit 0＝UHBR10、bit 1＝UHBR20、bit 2＝UHBR13.5</text>
+</g>
+<g id="s3">
+<rect x="24.0" y="348.0" width="840.0" height="120.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="368.0" text-anchor="start" dominant-baseline="central">步驟 4：Source 寫 Link Configuration</text>
+<text x="38.0" y="388.0" text-anchor="start" dominant-baseline="central" class="mono">LINK_BW_SET（00100h）</text>
+<text x="38.0" y="408.0" text-anchor="start" dominant-baseline="central" class="mono">LANE_COUNT_SET（00101h bits 4:0）</text>
+<text x="38.0" y="428.0" text-anchor="start" dominant-baseline="central" class="mono">TRAINING_PATTERN_SET（00102h）</text>
+<text x="38.0" y="448.0" text-anchor="start" dominant-baseline="central" class="mono">8b/10b 的範例是寫 21h</text>
+</g>
+<g id="s4">
+<rect x="24.0" y="496.0" width="840.0" height="100.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="516.0" text-anchor="start" dominant-baseline="central">步驟 5：執行 Link Training（兩個階段）</text>
+<text x="38.0" y="536.0" text-anchor="start" dominant-baseline="central">先做 Clock Recovery（LANEx_CR_DONE）</text>
+<text x="38.0" y="556.0" text-anchor="start" dominant-baseline="central" class="mono">LANE0_1_STATUS（00202h）</text>
+<text x="38.0" y="576.0" text-anchor="start" dominant-baseline="central" class="mono">LANE2_3_STATUS（00203h）、LANE_ALIGN_STATUS_UPDATED（00204h）</text>
+</g>
+<g id="s5">
+<rect x="24.0" y="624.0" width="840.0" height="56.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="652.0" text-anchor="start" dominant-baseline="central" class="mono">步驟 6：Training 成功 → 把 00102h 寫回 00h，開始傳送影像</text>
+</g>
+<line x1="52.0" y1="84.0" x2="52.0" y2="110.0" stroke="var(--status-warn)" stroke-width="2" marker-end="url(#arrow-warn)"/>
+<line x1="52.0" y1="192.0" x2="52.0" y2="218.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="320.0" x2="52.0" y2="346.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="468.0" x2="52.0" y2="494.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="596.0" x2="52.0" y2="622.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

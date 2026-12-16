@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 4．DTD 18 位元組欄位配置</title>
+<desc>DTD 18 位元組欄位配置</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="thead"><rect x="20.0" y="20.0" width="160.0" height="30.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="35.0" text-anchor="start" dominant-baseline="central">位址</text>
+<rect x="180.0" y="20.0" width="80.0" height="30.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="35.0" text-anchor="start" dominant-baseline="central">長度</text>
+<rect x="260.0" y="20.0" width="520.0" height="30.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="35.0" text-anchor="start" dominant-baseline="central">欄位</text></g>
+<g id="r0"><rect x="20.0" y="50.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="65.0" text-anchor="start" dominant-baseline="central" class="mono">00h–01h</text>
+<rect x="180.0" y="50.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="65.0" text-anchor="start" dominant-baseline="central" class="mono">2</text>
+<rect x="260.0" y="50.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="65.0" text-anchor="start" dominant-baseline="central" class="mono">Pixel Clock（LE，10 kHz）</text></g>
+<g id="r1"><rect x="20.0" y="80.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="95.0" text-anchor="start" dominant-baseline="central" class="mono">02h</text>
+<rect x="180.0" y="80.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="95.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="80.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="95.0" text-anchor="start" dominant-baseline="central" class="mono">Hact lsb</text></g>
+<g id="r2"><rect x="20.0" y="110.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="125.0" text-anchor="start" dominant-baseline="central" class="mono">03h</text>
+<rect x="180.0" y="110.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="125.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="110.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="125.0" text-anchor="start" dominant-baseline="central" class="mono">Hblk lsb</text></g>
+<g id="r3"><rect x="20.0" y="140.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="155.0" text-anchor="start" dominant-baseline="central" class="mono">04h</text>
+<rect x="180.0" y="140.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="155.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="140.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="155.0" text-anchor="start" dominant-baseline="central" class="mono">Hact／Hblk msb</text></g>
+<g id="r4"><rect x="20.0" y="170.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="185.0" text-anchor="start" dominant-baseline="central" class="mono">05h</text>
+<rect x="180.0" y="170.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="185.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="170.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="185.0" text-anchor="start" dominant-baseline="central" class="mono">Vact lsb</text></g>
+<g id="r5"><rect x="20.0" y="200.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="215.0" text-anchor="start" dominant-baseline="central" class="mono">06h</text>
+<rect x="180.0" y="200.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="215.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="200.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="215.0" text-anchor="start" dominant-baseline="central" class="mono">Vblk lsb</text></g>
+<g id="r6"><rect x="20.0" y="230.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="245.0" text-anchor="start" dominant-baseline="central" class="mono">07h</text>
+<rect x="180.0" y="230.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="245.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="230.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="245.0" text-anchor="start" dominant-baseline="central" class="mono">Vact／Vblk msb</text></g>
+<g id="r7"><rect x="20.0" y="260.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="275.0" text-anchor="start" dominant-baseline="central" class="mono">08h</text>
+<rect x="180.0" y="260.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="275.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="260.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="275.0" text-anchor="start" dominant-baseline="central" class="mono">H sync offset lsb</text></g>
+<g id="r8"><rect x="20.0" y="290.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="305.0" text-anchor="start" dominant-baseline="central" class="mono">09h</text>
+<rect x="180.0" y="290.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="305.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="290.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="305.0" text-anchor="start" dominant-baseline="central" class="mono">H sync pulse width lsb</text></g>
+<g id="r9"><rect x="20.0" y="320.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="335.0" text-anchor="start" dominant-baseline="central" class="mono">0Ah</text>
+<rect x="180.0" y="320.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="335.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="320.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="335.0" text-anchor="start" dominant-baseline="central" class="mono">V sync offset／pulse width lsb</text></g>
+<g id="r10"><rect x="20.0" y="350.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="365.0" text-anchor="start" dominant-baseline="central" class="mono">0Bh</text>
+<rect x="180.0" y="350.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="365.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="350.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="365.0" text-anchor="start" dominant-baseline="central" class="mono">H／V sync offset 與 pulse width msb</text></g>
+<g id="r11"><rect x="20.0" y="380.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="395.0" text-anchor="start" dominant-baseline="central" class="mono">0Ch</text>
+<rect x="180.0" y="380.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="395.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="380.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="395.0" text-anchor="start" dominant-baseline="central" class="mono">H Size lsb</text></g>
+<g id="r12"><rect x="20.0" y="410.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="425.0" text-anchor="start" dominant-baseline="central" class="mono">0Dh</text>
+<rect x="180.0" y="410.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="425.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="410.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="425.0" text-anchor="start" dominant-baseline="central" class="mono">V Size lsb</text></g>
+<g id="r13"><rect x="20.0" y="440.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="455.0" text-anchor="start" dominant-baseline="central" class="mono">0Eh</text>
+<rect x="180.0" y="440.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="455.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="440.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="455.0" text-anchor="start" dominant-baseline="central" class="mono">H／V Size msb</text></g>
+<g id="r14"><rect x="20.0" y="470.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="485.0" text-anchor="start" dominant-baseline="central" class="mono">0Fh</text>
+<rect x="180.0" y="470.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="485.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="470.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="485.0" text-anchor="start" dominant-baseline="central" class="mono">H Border</text></g>
+<g id="r15"><rect x="20.0" y="500.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="515.0" text-anchor="start" dominant-baseline="central" class="mono">10h</text>
+<rect x="180.0" y="500.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="515.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="500.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="515.0" text-anchor="start" dominant-baseline="central" class="mono">V Border</text></g>
+<g id="r16"><rect x="20.0" y="530.0" width="160.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="545.0" text-anchor="start" dominant-baseline="central" class="mono">11h</text>
+<rect x="180.0" y="530.0" width="80.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="190.0" y="545.0" text-anchor="start" dominant-baseline="central" class="mono">1</text>
+<rect x="260.0" y="530.0" width="520.0" height="30.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="270.0" y="545.0" text-anchor="start" dominant-baseline="central" class="mono">Flags</text></g>
+</svg>

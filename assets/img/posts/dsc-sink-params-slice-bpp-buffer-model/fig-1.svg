@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 604" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 1．DSC 要先講定的三件事</title>
+<desc>DSC 要先講定的三件事</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="s0">
+<rect x="24.0" y="24.0" width="760.0" height="56.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="52.0" text-anchor="start" dominant-baseline="central">Source（顯卡）是打包員，sink（螢幕）是收貨員</text>
+</g>
+<g id="s1">
+<rect x="24.0" y="108.0" width="760.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="128.0" text-anchor="start" dominant-baseline="central">收貨員的能力清單</text>
+<text x="38.0" y="148.0" text-anchor="start" dominant-baseline="central" class="mono">DPCD DSC capability，DPCD 0x060–0x06F</text>
+</g>
+<g id="s2">
+<rect x="24.0" y="196.0" width="760.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="216.0" text-anchor="start" dominant-baseline="central">打包規格書</text>
+<text x="38.0" y="236.0" text-anchor="start" dominant-baseline="central" class="mono">PPS，Picture Parameter Set，128 bytes</text>
+<text x="38.0" y="256.0" text-anchor="start" dominant-baseline="central">PPS SDP（Secondary Data Packet）</text>
+</g>
+<g id="s3">
+<rect x="24.0" y="304.0" width="760.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="324.0" text-anchor="start" dominant-baseline="central">HRD buffer model</text>
+<text x="38.0" y="344.0" text-anchor="start" dominant-baseline="central">encoder 和 decoder 各有一個 rate buffer</text>
+<text x="38.0" y="364.0" text-anchor="start" dominant-baseline="central">bitstream 裡除了平坦度指示之外不傳 QP</text>
+</g>
+<g id="s4">
+<rect x="24.0" y="412.0" width="760.0" height="80.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="432.0" text-anchor="start" dominant-baseline="central">bpp（bits per pixel）</text>
+<text x="38.0" y="452.0" text-anchor="start" dominant-baseline="central" class="mono">最小單位 1/16 bpp</text>
+<text x="38.0" y="472.0" text-anchor="start" dominant-baseline="central" class="mono">規格只允許 6.0 以上，最大值 63.9375</text>
+</g>
+<g id="s5">
+<rect x="24.0" y="520.0" width="760.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="540.0" text-anchor="start" dominant-baseline="central">典型壓縮比在 1：1 到約 3：1 之間</text>
+<text x="38.0" y="560.0" text-anchor="start" dominant-baseline="central">4K 144Hz、8K 60Hz</text>
+</g>
+<line x1="52.0" y1="80.0" x2="52.0" y2="106.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="168.0" x2="52.0" y2="194.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="276.0" x2="52.0" y2="302.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="384.0" x2="52.0" y2="410.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="492.0" x2="52.0" y2="518.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

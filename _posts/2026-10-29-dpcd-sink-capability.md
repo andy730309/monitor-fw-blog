@@ -25,6 +25,11 @@ difficulty: beginner
 
 當你把筆電插上 DisplayPort 螢幕，螢幕怎麼知道要用 4K@144Hz 還是 1080p@60Hz？Source（顯示卡）又怎麼決定用幾條 lane、多少 link rate 來傳資料？
 
+![圖 3．DPCD 管連結，EDID 管影像格式](/monitor-fw-blog/assets/img/posts/dpcd-sink-capability/fig-3.svg)
+
+圖 3．DPCD 管連結，EDID 管影像格式
+
+
 傳輸連結那一半的答案在 DPCD（DisplayPort Configuration Data） 裡；要傳什麼影像格式，則看 EDID／DisplayID。
 
 DPCD 是 DisplayPort 接收端（DPRX）透過 **AUX channel** 讓 Source 讀寫的暫存器空間，Sink 用它宣告「我能做什麼」。Source 偵測到 HPD（Hot Plug Detect）的插入事件後，會先讀 Link/Sink 狀態，連結不穩或新插入時再讀 Receiver Capability，接著做 link training（VESA DP 2.0 PDF p.992）。
@@ -41,6 +46,11 @@ DPCD 是 DisplayPort 接收端（DPRX）透過 **AUX channel** 讓 Source 讀寫
 ---
 
 ## 核心概念
+
+![圖 4．DPCD 位址空間](/monitor-fw-blog/assets/img/posts/dpcd-sink-capability/fig-4.svg)
+
+圖 4．DPCD 位址空間
+
 
 ### DPCD 是什麼？
 
@@ -81,6 +91,11 @@ DPCD 是 DisplayPort 接收端（DPRX）透過 **AUX channel** 讓 Source 讀寫
 
 依 VESA DP 2.0 第 5.1.4 節（PDF p.991–992）與第 3.5.1.2 節（PDF p.733）整理：
 
+![圖 5．Source 讀寫 DPCD 的六個步驟](/monitor-fw-blog/assets/img/posts/dpcd-sink-capability/fig-5.svg)
+
+圖 5．Source 讀寫 DPCD 的六個步驟
+
+
 ### 步驟 1：讀 Link/Sink Status（00200h–00205h，或 ESI 的 02002h–0200Fh）
 插入或重新插入時，Source 先讀這段確認連結狀態。若連結仍穩定（各 lane 鎖定、`INTERLANE_ALIGN_DONE` 為 1），不一定要重新 training。若收到的是 IRQ_HPD 短脈衝，Source 必須在 HPD 上升緣後 100ms 內開始讀這段（VESA DP 2.0 PDF p.991–992）。
 
@@ -119,6 +134,11 @@ DPCD 是 DisplayPort 接收端（DPRX）透過 **AUX channel** 讓 Source 讀寫
 ---
 
 ## 關鍵 Register 詳細解析
+
+![圖 6．Receiver Capability 的 16 bytes](/monitor-fw-blog/assets/img/posts/dpcd-sink-capability/fig-6.svg)
+
+圖 6．Receiver Capability 的 16 bytes
+
 
 ### 1. Receiver Capability Field（00000h–0000Fh）：必讀 16 Bytes
 
@@ -180,6 +200,11 @@ DPCD 是 DisplayPort 接收端（DPRX）透過 **AUX channel** 讓 Source 讀寫
 ---
 
 ## 常見陷阱
+
+![圖 7．DPCD 填錯時的七個陷阱](/monitor-fw-blog/assets/img/posts/dpcd-sink-capability/fig-7.svg)
+
+圖 7．DPCD 填錯時的七個陷阱
+
 
 | 陷阱 | 症狀 | 原因 | 解法 |
 |------|------|------|------|

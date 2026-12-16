@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 866 256" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 3．不用按 OSD，從電腦改顯示器</title>
+<desc>不用按 OSD，從電腦改顯示器</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="n0">
+<rect x="24.0" y="24.0" width="400.0" height="96.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="224.0" y="62.0" text-anchor="middle" dominant-baseline="central">產線</text>
+<text x="224.0" y="82.0" text-anchor="middle" dominant-baseline="central">校正站透過它自動寫入白平衡、切換 pattern</text>
+</g>
+<g id="n1">
+<rect x="442.0" y="24.0" width="400.0" height="96.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="642.0" y="62.0" text-anchor="middle" dominant-baseline="central">自動化測試</text>
+<text x="642.0" y="82.0" text-anchor="middle" dominant-baseline="central">regression 腳本用它把每個 OSD 選項都跑一遍</text>
+</g>
+<g id="n2">
+<rect x="24.0" y="136.0" width="400.0" height="96.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="224.0" y="164.0" text-anchor="middle" dominant-baseline="central">客戶軟體</text>
+<text x="224.0" y="184.0" text-anchor="middle" dominant-baseline="central">調亮度、切 picture mode</text>
+<text x="224.0" y="204.0" text-anchor="middle" dominant-baseline="central">Calman 的 hardware calibration</text>
+</g>
+<g id="n3">
+<rect x="442.0" y="136.0" width="400.0" height="96.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="642.0" y="174.0" text-anchor="middle" dominant-baseline="central">認證/相容性</text>
+<text x="642.0" y="194.0" text-anchor="middle" dominant-baseline="central">capabilities string 寫錯，PC 端工具就會誤判功能</text>
+</g>
+</svg>

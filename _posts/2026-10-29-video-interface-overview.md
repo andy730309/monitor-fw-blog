@@ -25,6 +25,11 @@ difficulty: beginner
 
 身為顯示器韌體工程師，影像介面是你每天都要面對的「大門」。不管是帶新機種 (EVT/DVT/PVT)、除錯「為什麼這台筆電插上去只有 30Hz」、還是寫 EDID、跑 VESA/HDMI/USB-IF 認證，你都得清楚：
 
+![圖 2．五大主流介面](/monitor-fw-blog/assets/img/posts/video-interface-overview/fig-2.svg)
+
+圖 2．五大主流介面
+
+
 - 每個介面的**訊號類型**（類比 vs. 數位）、**編碼方式**、頻寬上限
 - 連接器長什麼樣、腳位定義、向下相容怎麼做（DP++、Alt Mode、passive/active adapter）
 - 韌體端要處理什麼：Link training、EDID/DDC、HDCP、HPD、PD contract、DSC、VRR/ALLM/QMS...
@@ -34,6 +39,11 @@ difficulty: beginner
 ---
 
 ## 核心概念
+
+![圖 3．TMDS、FRL、UHBR 與 Alt Mode](/monitor-fw-blog/assets/img/posts/video-interface-overview/fig-3.svg)
+
+圖 3．TMDS、FRL、UHBR 與 Alt Mode
+
 
 | 術語 | 全名 / 說明 |
 |------|-------------|
@@ -55,6 +65,11 @@ difficulty: beginner
 ---
 
 ## 一步一步：從類比到 USB-C 的演進時間軸
+
+![圖 4．從 VGA 到 HDMI 2.2 的年份](/monitor-fw-blog/assets/img/posts/video-interface-overview/fig-4.svg)
+
+圖 4．從 VGA 到 HDMI 2.2 的年份
+
 
 | 年份 | 介面與重點 |
 | --- | --- |
@@ -154,6 +169,11 @@ UHBR (DP 2.0/2.1)：
 ---
 
 ## 常見陷阱
+
+![圖 5．七個介面能力的誤解](/monitor-fw-blog/assets/img/posts/video-interface-overview/fig-5.svg)
+
+圖 5．七個介面能力的誤解
+
 
 | # | 陷阱 | 正確觀念 |
 |---|------|----------|

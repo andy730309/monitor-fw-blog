@@ -25,6 +25,11 @@ difficulty: beginner
 
 你拿到一台新監視器，插上 HDMI 或 USB-C，畫面就亮了。但在機殼裡，其實有 **六大子系統** 在同時運作：
 
+![圖 8．機殼裡同時運作的六大子系統](/monitor-fw-blog/assets/img/posts/monitor-system-block-diagram/fig-8.svg)
+
+圖 8．機殼裡同時運作的六大子系統
+
+
 1. Scaler (主板/擴大器板) — 系統大腦
 2. T-CON (Timing Controller/時序控制器) — 翻譯官
 3. **Panel (顯示面板)** — 畫布
@@ -37,6 +42,11 @@ difficulty: beginner
 ---
 
 ## 核心概念
+
+![圖 9．從 Scaler 到 PD、Billboard](/monitor-fw-blog/assets/img/posts/monitor-system-block-diagram/fig-9.svg)
+
+圖 9．從 Scaler 到 PD、Billboard
+
 
 | 術語 | 中文 | 一句話解釋 |
 |------|------|------------|
@@ -146,6 +156,11 @@ difficulty: beginner
 ---
 
 ## 常見陷阱
+
+![圖 10．畫面與 USB-C 異常先量哪裡](/monitor-fw-blog/assets/img/posts/monitor-system-block-diagram/fig-10.svg)
+
+圖 10．畫面與 USB-C 異常先量哪裡
+
 
 | 現象 | 可能原因 | 排查方向 |
 |------|----------|----------|

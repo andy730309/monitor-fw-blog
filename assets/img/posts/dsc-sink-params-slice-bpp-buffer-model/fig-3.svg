@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 456" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 3．宣告前要核對的 DPCD 與 PPS</title>
+<desc>宣告前要核對的 DPCD 與 PPS</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="s0">
+<rect x="24.0" y="24.0" width="820.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="44.0" text-anchor="start" dominant-baseline="central" class="mono">DPCD 0x064（SLICE_CAP_1）與 0x06D（SLICE_CAP_2）</text>
+<text x="38.0" y="64.0" text-anchor="start" dominant-baseline="central">你填的每一個 bit 都是對 source 的承諾</text>
+</g>
+<g id="s1">
+<rect x="24.0" y="112.0" width="820.0" height="56.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="140.0" text-anchor="start" dominant-baseline="central" class="mono">DPCD 0x06B（PEAK_THROUGHPUT）與 0x06C（MAX_SLICE_WIDTH，值 × 320）</text>
+</g>
+<g id="s2">
+<rect x="24.0" y="196.0" width="820.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="216.0" text-anchor="start" dominant-baseline="central" class="mono">PPS byte 12–15（slice_width、chunk_size）</text>
+<text x="38.0" y="236.0" text-anchor="start" dominant-baseline="central">chunk_size 驗證必須用帶 4 位小數的 bpp</text>
+</g>
+<g id="s3">
+<rect x="24.0" y="284.0" width="820.0" height="60.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="38.0" y="304.0" text-anchor="start" dominant-baseline="central">PPS 的 bpp 以 1/16 為單位</text>
+<text x="38.0" y="324.0" text-anchor="start" dominant-baseline="central" class="mono">DPCD 0x06F 的 bpp increment</text>
+</g>
+<g id="s4">
+<rect x="24.0" y="372.0" width="820.0" height="60.0" rx="6" fill="var(--bg-highlight)" stroke="var(--status-warn)" stroke-width="1.5"/>
+<text x="38.0" y="392.0" text-anchor="start" dominant-baseline="central">有 128b/132b 上游埠的 Sink 必須支援 DSC</text>
+<text x="38.0" y="412.0" text-anchor="start" dominant-baseline="central" class="warn">DPCD 0x06B 填 15（170 MP/s）的裝置不能取得 DP 認證</text>
+</g>
+<line x1="52.0" y1="84.0" x2="52.0" y2="110.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="168.0" x2="52.0" y2="194.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="256.0" x2="52.0" y2="282.0" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="52.0" y1="344.0" x2="52.0" y2="370.0" stroke="var(--status-warn)" stroke-width="2" marker-end="url(#arrow-warn)"/>
+</svg>

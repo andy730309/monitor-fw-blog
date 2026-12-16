@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 456" role="img" style="width: 100%; height: auto; max-width: 820px; display: block; margin: 1.5rem auto;">
+<title>圖 7．DPCD 填錯時的七個陷阱</title>
+<desc>DPCD 填錯時的七個陷阱</desc>
+<style>
+  svg {
+    --bg-canvas: transparent;
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    svg {
+      --bg-node: #161b22;
+      --bg-code: #161b22;
+      --bg-highlight: #5c4a00;
+      --text-primary: #e6e8eb;
+      --text-secondary: #9aa4af;
+      --accent-primary: #58a6ff;
+      --border-color: #2d333b;
+      --status-ok: #2da44e;
+      --status-warn: #f85149;
+    }
+  }
+  :is(.dark, [data-theme="dark"]) svg {
+    --bg-node: #161b22;
+    --bg-code: #161b22;
+    --bg-highlight: #5c4a00;
+    --text-primary: #e6e8eb;
+    --text-secondary: #9aa4af;
+    --accent-primary: #58a6ff;
+    --border-color: #2d333b;
+    --status-ok: #2da44e;
+    --status-warn: #f85149;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  text { font-size: 14px; fill: var(--text-primary); }
+  .mono { font-size: 13px; }
+  .secondary { fill: var(--text-secondary); }
+  .accent { fill: var(--accent-primary); }
+  .ok { fill: var(--status-ok); }
+  .warn { fill: var(--status-warn); }
+  :is(.light, [data-theme="light"]) svg {
+    --bg-node: #f4f6f8;
+    --bg-code: #f6f8fa;
+    --bg-highlight: #fff3bf;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent-primary: #0969da;
+    --border-color: #d8dee4;
+    --status-ok: #2da44e;
+    --status-warn: #cf222e;
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--accent-primary)" style="fill:context-stroke"/></marker><marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 Z" fill="var(--status-warn)" style="fill:context-stroke"/></marker></defs>
+<g id="thead"><rect x="20.0" y="20.0" width="360.0" height="52.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="46.0" text-anchor="start" dominant-baseline="central">陷阱</text>
+<rect x="380.0" y="20.0" width="500.0" height="52.0" rx="6" fill="var(--bg-highlight)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="46.0" text-anchor="start" dominant-baseline="central">解法</text></g>
+<g id="r0"><rect x="20.0" y="72.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="98.0" text-anchor="start" dominant-baseline="central">基本區塊與延伸區塊不一致</text>
+<rect x="380.0" y="72.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="89.0" text-anchor="start" dominant-baseline="central">只有 DPCD_REV、MAX_LINK_RATE</text>
+<text x="390.0" y="107.0" text-anchor="start" dominant-baseline="central">DOWN_STREAM_PORT_PRESENT 允許不同</text></g>
+<g id="r1"><rect x="20.0" y="124.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="150.0" text-anchor="start" dominant-baseline="central">MAX_LINK_RATE 虛報</text>
+<rect x="380.0" y="124.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="150.0" text-anchor="start" dominant-baseline="central">依硬體實測上限填寫，寧保守勿激進</text></g>
+<g id="r2"><rect x="20.0" y="176.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="202.0" text-anchor="start" dominant-baseline="central">ENHANCED_FRAME_CAP＝0</text>
+<rect x="380.0" y="176.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="202.0" text-anchor="start" dominant-baseline="central">永遠置 1（00002h bit 7＝1）</text></g>
+<g id="r3"><rect x="20.0" y="228.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="254.0" text-anchor="start" dominant-baseline="central">TPS3／TPS4 宣告不足</text>
+<rect x="380.0" y="228.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="254.0" text-anchor="start" dominant-baseline="central">依最高速率把 00002h bit 6、00003h bit 7 填對</text></g>
+<g id="r4"><rect x="20.0" y="280.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="297.0" text-anchor="start" dominant-baseline="central">DOWN_STREAM_PORT_PRESENT＝1</text>
+<text x="30.0" y="315.0" text-anchor="start" dominant-baseline="central">但無實際 port</text>
+<rect x="380.0" y="280.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="306.0" text-anchor="start" dominant-baseline="central">純 monitor 填 0</text></g>
+<g id="r5"><rect x="20.0" y="332.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="358.0" text-anchor="start" dominant-baseline="central">128b/132b 宣告不完整</text>
+<rect x="380.0" y="332.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="358.0" text-anchor="start" dominant-baseline="central">128b/132b 裝置 UHBR10 必備</text></g>
+<g id="r6"><rect x="20.0" y="384.0" width="360.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="30.0" y="410.0" text-anchor="start" dominant-baseline="central">FEC/DSC capability 宣告與 HW 不符</text>
+<rect x="380.0" y="384.0" width="500.0" height="52.0" rx="6" fill="var(--bg-node)" stroke="var(--border-color)" stroke-width="1.5"/>
+<text x="390.0" y="410.0" text-anchor="start" dominant-baseline="central">有 128b/132b 上游埠的 Sink 必須支援 DSC</text></g>
+</svg>

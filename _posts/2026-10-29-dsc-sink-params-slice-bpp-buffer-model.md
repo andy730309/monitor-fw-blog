@@ -19,6 +19,11 @@ difficulty: intermediate
 
 先講清楚 DSC 是什麼。DSC（Display Stream Compression，VESA 的顯示串流壓縮標準）是一種「視覺無損（visually lossless）」的壓縮：一般人在一般觀看條件下，看不出壓縮前後的差別。規格把「視覺無損」定義為人眼看不出壓縮重建前後差異（VESA DSC 1.2b PDF p.26）。典型壓縮比在 1：1 到約 3：1 之間（DisplayPort FAQ，規格本身沒有寫這個範圍）。為什麼需要它？因為 4K 144Hz、8K 60Hz 這種模式，未壓縮的資料量超過 DP 1.4 link 的承載能力，不壓縮就只能降更新率或降色深。
 
+![圖 1．DSC 要先講定的三件事](/monitor-fw-blog/assets/img/posts/dsc-sink-params-slice-bpp-buffer-model/fig-1.svg)
+
+圖 1．DSC 要先講定的三件事
+
+
 用一個工程類比：DSC 就像貨運打包。Source（顯卡）是打包員，sink（螢幕）是收貨員。兩邊要對三件事有共識：
 
 1. **收貨員的能力清單**（DPCD DSC capability，DPCD 0x060–0x06F，VESA DP 2.0 PDF p.446–453）：我一次能收幾個包裹（slice 數）、每個包裹最大多重（max slice width）、我每秒能拆幾件（peak throughput）。這份清單是收貨員自己寫的，寫太樂觀，打包員就會照單塞貨。
@@ -32,6 +37,11 @@ difficulty: intermediate
 > **情境模擬（依公開規格推演）**：以下為虛構的教學情境，非真實客戶、產品或任何特定廠商的事件；顯卡以 GPU A／B／C 代稱，不代表任何品牌的實際驅動行為。
 
 DVT 階段的 4K 144Hz DP 1.4 monitor，panel TCON 內建 DSC decoder。實驗室交叉測試三張不同 GPU：GPU A、GPU B 開 DSC 一切正常；GPU C 開 DSC 後畫面出現綠色直條雜訊，偶爾整片黑。關 DSC 降 4K 120 又都正常。這種「只有特定顯卡會中」的 bug 最難交代，因為客戶會說「我家螢幕沒問題，是你們螢幕有問題」。
+
+![圖 2．綠條的兩個根因](/monitor-fw-blog/assets/img/posts/dsc-sink-params-slice-bpp-buffer-model/fig-2.svg)
+
+圖 2．綠條的兩個根因
+
 
 抓 AUX log（用 DP protocol analyzer）比對三張 GPU 的行為，找到兩個疊加的根因：
 
@@ -111,6 +121,11 @@ int Dsc_Validate_PPS(const unsigned char *pps)
 修正後三張 GPU × 三種線長全跑過，綠條消失。（模擬情境中）PPS 檢查也抓到一次 dock 送出的非預期 chunk_size，sink 拒絕後 source 自動降 4K120 無壓縮，畫面正常。這就是好的失敗路徑：拒絕得乾淨，fallback 接得住。
 
 ## 【新人避坑指南（Mentor's Take）】
+
+![圖 3．宣告前要核對的 DPCD 與 PPS](/monitor-fw-blog/assets/img/posts/dsc-sink-params-slice-bpp-buffer-model/fig-3.svg)
+
+圖 3．宣告前要核對的 DPCD 與 PPS
+
 
 ### 1. 看懂這個 Bug 的關鍵暫存器/訊號線是哪一個？
 
